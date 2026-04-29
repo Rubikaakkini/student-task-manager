@@ -1,0 +1,62 @@
+<div class="main-container">
+
+  <div class="todo-card">
+
+    <h1>To-Do Planner</h1>
+
+    <p class="subtitle">
+      Organize your daily tasks
+    </p>
+
+    <div class="input-section">
+
+      <input
+        type="text"
+        [(ngModel)]="task"
+        placeholder="Enter a task"
+      >
+
+      <button (click)="addTask()">
+        Add
+      </button>
+
+    </div>
+
+    <div class="task-list">
+
+      <div
+        class="task-item"
+        *ngFor="let t of tasks; let i = index"
+      >
+
+        <span
+          [class.completed]="t.completed"
+        >
+          {{t.name}}
+        </span>
+
+        <div>
+
+          <button
+            class="done-btn"
+            (click)="toggleTask(i)"
+          >
+            Done
+          </button>
+
+          <button
+            class="delete-btn"
+            (click)="deleteTask(i)"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
